@@ -1,0 +1,6 @@
+{
+  "name": "Adaptlyx",
+  "description": "Adapt websites to your reading, language, and accessibility preferences using natural language, quick profiles, or voice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

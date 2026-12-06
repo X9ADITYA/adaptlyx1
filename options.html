@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adaptlyx Options</title>
+    <style>
+      body {
+        max-width: 520px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #202735;
+        font: 16px/1.5 Arial, sans-serif;
+      }
+
+      label {
+        display: block;
+        margin: 20px 0 6px;
+        font-weight: 600;
+      }
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd1dd;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      button {
+        margin-top: 12px;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 6px;
+        background: #4b49c8;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .prewarm {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid #d8dce4;
+      }
+
+      .prewarm p {
+        color: #626b7a;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Adaptlyx settings</h1>
+    <p>Gemini AI requests are handled automatically by the server.</p>
+
+    <section class="prewarm" aria-labelledby="prewarm-title">
+      <h2 id="prewarm-title">Demo translation cache</h2>
+      <p>Open the demo page in another tab and select a language or Simple language profile first.</p>
+      <button id="prewarm-button" type="button">Pre-warm demo</button>
+      <p id="prewarm-status" role="status" aria-live="polite"></p>
+    </section>
+    <script src="options.js"></script>
+  </body>
+</html>

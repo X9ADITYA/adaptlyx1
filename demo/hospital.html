@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CityCare Medical Centre | Patient Services</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #eef1f4;
+        color: #53606d;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      a {
+        color: #17658b;
+        font-size: 13px;
+      }
+
+      .announcement {
+        padding: 8px 18px;
+        background: #183c58;
+        color: #fff;
+        font-size: 12px;
+        line-height: 17px;
+        text-align: center;
+      }
+
+      .announcement a {
+        color: #ffe08a;
+        font-size: 12px;
+      }
+
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px max(20px, calc((100% - 1180px) / 2));
+        background: #fff;
+        border-bottom: 4px solid #2e7893;
+      }
+
+      .brand {
+        min-width: 235px;
+        color: #174e6b;
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 27px;
+      }
+
+      .brand span {
+        display: block;
+        color: #9a6d40;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 1px;
+        line-height: 15px;
+        text-transform: uppercase;
+      }
+
+      .header-contact {
+        color: #4f5c69;
+        font-size: 12px;
+        line-height: 18px;
+        text-align: right;
+      }
+
+      .header-contact strong {
+        display: block;
+        color: #a64b34;
+        font-size: 18px;
+        line-height: 22px;
+      }
+
+      .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        padding: 0 max(20px, calc((100% - 1180px) / 2));
+        background: #28647c;
+      }
+
+      .main-nav a {
+        display: block;
+        padding: 12px 15px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .main-nav a:hover {
+        background: #17475c;
+      }
+
+      .promo-wrap {
+        max-width: 1180px;
+        margin: 16px auto;
+        padding: 0 16px;
+      }
+
+      .promo-box {
+        position: relative;
+        min-height: 76px;
+        padding: 13px 110px 12px 18px;
+        border: 1px solid #cfb579;
+        background: #fff5d8;
+        box-shadow: 0 2px 5px rgba(37, 49, 61, 0.13);
+      }
+
+      .promo-kicker {
+        color: #a64b34;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 14px;
+        text-transform: uppercase;
+      }
+
+      .promo-slide {
+        margin: 2px 0 0;
+        color: #57482c;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 21px;
+      }
+
+      .promo-slide[hidden] {
+        display: none;
+      }
+
+      .promo-controls {
+        position: absolute;
+        top: 20px;
+        right: 14px;
+        display: flex;
+        gap: 5px;
+      }
+
+      .promo-controls button {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #bba56e;
+        border-radius: 3px;
+        background: #fff;
+        color: #57482c;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .page-layout {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 20px;
+        max-width: 1180px;
+        margin: 0 auto 30px;
+        padding: 0 16px;
+      }
+
+      .sidebar,
+      .content-card {
+        border: 1px solid #d5dbe0;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(37, 49, 61, 0.08);
+      }
+
+      .sidebar {
+        padding: 13px;
+      }
+
+      .sidebar h2 {
+        margin: 0 0 9px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #b7cbd4;
+        color: #3e5867;
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      .side-links {
+        margin: 0 0 15px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .side-links li {
+        padding: 5px 2px;
+        border-bottom: 1px dotted #d4d8dc;
+        font-size: 12px;
+        line-height: 17px;
+      }
+
+      .side-links a {
+        font-size: 12px;
+      }
+
+      .sidebar-ad {
+        margin: 12px 0;
+        padding: 10px;
+        border: 1px solid #e1d6c3;
+        background: #fbf7ef;
+        color: #7b7162;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .sidebar-ad strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #86552d;
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .sidebar-ad a {
+        font-size: 11px;
+      }
+
+      .breadcrumb {
+        margin: 0 0 7px;
+        color: #92999f;
+        font-size: 11px;
+        line-height: 15px;
+      }
+
+      .content-card {
+        padding: 20px;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        color: #294d62;
+        font-size: 26px;
+        line-height: 32px;
+      }
+
+      .intro {
+        margin: 0 0 17px;
+        color: #747d84;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .notice {
+        margin: 12px 0 18px;
+        padding: 10px 12px;
+        border-left: 4px solid #c78d36;
+        background: #fff6e8;
+        color: #756244;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 18px;
+      }
+
+      .service-item {
+        min-height: 55px;
+        padding: 8px 10px;
+        border: 1px solid #d9e0e4;
+        background: #f8fafb;
+      }
+
+      .service-item strong {
+        display: block;
+        color: #456171;
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .service-item span {
+        color: #858c91;
+        font-size: 11px;
+        line-height: 15px;
+      }
+
+      .form-heading {
+        margin: 16px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #ccd5da;
+        color: #31596f;
+        font-size: 19px;
+        line-height: 25px;
+      }
+
+      .appointment-form {
+        padding: 14px;
+        border: 1px solid #d5dce0;
+        background: #f8fafb;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .field {
+        margin-bottom: 11px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 4px;
+        color: #525d64;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 17px;
+      }
+
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 35px;
+        padding: 7px;
+        border: 1px solid #bac5cc;
+        border-radius: 2px;
+        background: #fff;
+        color: #424b51;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+      }
+
+      .form-help {
+        margin: 0 0 12px;
+        color: #888f94;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .submit-button {
+        min-height: 38px;
+        padding: 8px 18px;
+        border: 0;
+        border-radius: 3px;
+        background: #26734f;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .success-message {
+        margin: 12px 0 0;
+        padding: 10px;
+        border: 1px solid #9bc5a9;
+        background: #edf8ef;
+        color: #275b35;
+        font-size: 13px;
+        line-height: 19px;
+      }
+
+      .fine-print {
+        margin-top: 16px;
+        color: #969da2;
+        font-size: 10px;
+        line-height: 15px;
+      }
+
+      footer {
+        padding: 18px max(20px, calc((100% - 1180px) / 2));
+        background: #263c4a;
+        color: #d3d9dd;
+        font-size: 11px;
+        line-height: 17px;
+      }
+
+      footer a {
+        color: #d4e5ed;
+        font-size: 11px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 7px;
+      }
+
+      .cookie-bar {
+        position: fixed;
+        z-index: 20;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 11px 14px;
+        border: 1px solid #c3cbd0;
+        background: #fff;
+        box-shadow: 0 3px 14px rgba(25, 38, 48, 0.25);
+        color: #59646b;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .cookie-bar p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .cookie-bar button {
+        flex: 0 0 auto;
+        min-height: 32px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 3px;
+        background: #28647c;
+        color: #fff;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 720px) {
+        .masthead {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .header-contact {
+          text-align: left;
+        }
+
+        .page-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          order: 2;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .service-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .content-card {
+          padding: 14px;
+        }
+
+        .cookie-bar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="announcement">
+      PATIENT NOTICE: Walk-in registration closes at 4:30 PM today.
+      <a href="#appointment">Check appointment availability</a>
+    </div>
+
+    <header class="masthead">
+      <div class="brand">
+        CITYCARE
+        <span>Medical Centre · Since 1987</span>
+      </div>
+      <div class="header-contact">
+        Appointments &amp; patient enquiries
+        <strong>(800) 555-0198</strong>
+        Mon–Sat · 7:00 AM–7:00 PM
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#services">Our services</a>
+      <a href="#appointment">Appointments</a>
+      <a href="#specialists">Find a specialist</a>
+      <a href="#patient-info">Patient information</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="promo-wrap" aria-label="Hospital announcements">
+      <div class="promo-box">
+        <div class="promo-kicker">Featured this month</div>
+        <p class="promo-slide">Book a preventive health screening package before 30 June and receive a complimentary consultation.</p>
+        <p class="promo-slide" hidden>Our new outpatient registration desk is open near the East Entrance, Level 1.</p>
+        <p class="promo-slide" hidden>Seasonal vaccination appointments are available Monday through Saturday.</p>
+        <div class="promo-controls" aria-label="Promotion controls">
+          <button id="promo-previous" type="button" aria-label="Previous promotion">‹</button>
+          <button id="promo-next" type="button" aria-label="Next promotion">›</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-layout">
+      <aside class="sidebar">
+        <h2>Patient information</h2>
+        <ul class="side-links">
+          <li><a href="#appointment">Request an appointment</a></li>
+          <li><a href="#services">Departments &amp; clinics</a></li>
+          <li><a href="#specialists">Consultant directory</a></li>
+          <li><a href="#patient-info">Insurance and billing</a></li>
+          <li><a href="#patient-info">Preparing for your visit</a></li>
+          <li><a href="#contact">Visiting hours &amp; directions</a></li>
+          <li><a href="#patient-info">Medical records requests</a></li>
+          <li><a href="#patient-info">Patient rights and notices</a></li>
+        </ul>
+
+        <h2>Related services</h2>
+        <div class="sidebar-ad">
+          <strong>CityCare Wellness Club</strong>
+          Explore annual membership benefits, priority scheduling and curated wellness resources.
+          <a href="#services">View membership details »</a>
+        </div>
+        <div class="sidebar-ad">
+          <strong>Need help choosing a clinic?</strong>
+          Call our central patient coordination desk for general information.
+          <a href="#contact">Contact coordination »</a>
+        </div>
+        <div class="sidebar-ad">
+          <strong>Community health bulletin</strong>
+          Read the latest updates from our clinical outreach teams and partner organizations.
+          <a href="#patient-info">Read the bulletin »</a>
+        </div>
+      </aside>
+
+      <main class="content-card">
+        <p class="breadcrumb">Home &gt; Patient Services &gt; Outpatient Appointments</p>
+        <h1>Appointments &amp; Specialist Clinics</h1>
+        <p class="intro">
+          CityCare Medical Centre provides coordinated outpatient registration for routine consultations,
+          diagnostic services and specialist referrals. Please review the information below before submitting a request.
+        </p>
+
+        <div class="notice">
+          <strong>Important:</strong> Appointment requests are subject to clinical triage and provider availability.
+          For a medical emergency, contact your local emergency service immediately.
+        </div>
+
+        <section id="services" aria-labelledby="services-title">
+          <h2 id="services-title" class="form-heading">Clinical services and registration</h2>
+          <div class="service-grid">
+            <div class="service-item" id="specialists">
+              <strong>Otorhinolaryngology (ENT)</strong>
+              <span>Consultations for ear, nose and throat conditions</span>
+            </div>
+            <div class="service-item">
+              <strong>Cardiology &amp; diagnostics</strong>
+              <span>Assessment, monitoring and follow-up services</span>
+            </div>
+            <div class="service-item">
+              <strong>Outpatient registration</strong>
+              <span>New and returning patient check-in services</span>
+            </div>
+            <div class="service-item">
+              <strong>Prophylactic diagnostic packages</strong>
+              <span>Preventive screening options for eligible patients</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="appointment" aria-labelledby="appointment-title">
+          <h2 id="appointment-title" class="form-heading">Request an appointment</h2>
+          <p class="intro">
+            Complete all required fields. A patient services representative will contact you to confirm scheduling details.
+          </p>
+
+          <form id="appointment-form" class="appointment-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="specialty">Clinic or specialty *</label>
+                <select id="specialty" name="specialty" required>
+                  <option value="">Select a department</option>
+                  <option>Otorhinolaryngology (ENT)</option>
+                  <option>Cardiology</option>
+                  <option>General medicine</option>
+                  <option>Preventive diagnostics</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="preferred-date">Preferred date *</label>
+                <input id="preferred-date" name="preferredDate" type="date" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="patient-name">Patient name *</label>
+                <input id="patient-name" name="patientName" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="patient-phone">Phone number *</label>
+                <input id="patient-phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <p class="form-help">
+              By submitting this form, you are requesting a call from CityCare. Do not include urgent or emergency information.
+            </p>
+            <button class="submit-button" type="submit">Submit appointment request</button>
+            <p id="form-success" class="success-message" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+
+        <section id="patient-info">
+          <h2 class="form-heading">Before your visit</h2>
+          <p class="fine-print">
+            Please bring your appointment confirmation, current medication list and any relevant referral documentation.
+            Services, clinical recommendations and eligibility for screening may vary by patient. This demonstration page
+            does not provide medical advice and does not transmit appointment information.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer id="contact">
+      <div class="footer-links">
+        <a href="#patient-info">Privacy notice</a>
+        <a href="#patient-info">Terms of use</a>
+        <a href="#patient-info">Accessibility</a>
+        <a href="#contact">Contact CityCare</a>
+      </div>
+      <div>© 2026 CityCare Medical Centre. All rights reserved. This is a local demonstration page.</div>
+    </footer>
+
+    <div id="cookie-bar" class="cookie-bar" role="region" aria-label="Cookie notice">
+      <p>
+        We use essential site technologies to support navigation and improve patient services.
+        See our <a href="#patient-info">privacy notice</a> for more information.
+      </p>
+      <button id="cookie-accept" type="button">Accept</button>
+    </div>
+
+    <script>
+      const promoSlides = Array.from(document.querySelectorAll(".promo-slide"));
+      let activePromo = 0;
+
+      function showPromo(index) {
+        activePromo = (index + promoSlides.length) % promoSlides.length;
+        promoSlides.forEach((slide, slideIndex) => {
+          slide.hidden = slideIndex !== activePromo;
+        });
+      }
+
+      document.getElementById("promo-previous").addEventListener("click", () => {
+        showPromo(activePromo - 1);
+      });
+
+      document.getElementById("promo-next").addEventListener("click", () => {
+        showPromo(activePromo + 1);
+      });
+
+      window.setInterval(() => {
+        showPromo(activePromo + 1);
+      }, 5000);
+
+      document.getElementById("cookie-accept").addEventListener("click", () => {
+        document.getElementById("cookie-bar").remove();
+      });
+
+      document.getElementById("appointment-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const name = form.elements.patientName.value.trim();
+        const success = document.getElementById("form-success");
+        success.textContent = `Thank you${name ? `, ${name}` : ""}. Your demo appointment request has been received. No information was sent.`;
+        success.hidden = false;
+      });
+    </script>
+  </body>
+</html>

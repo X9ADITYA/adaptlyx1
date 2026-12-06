@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adaptlyx voice input</title>
+    <link rel="stylesheet" href="voice.css">
+    <script src="voice.js" defer></script>
+  </head>
+  <body>
+    <main class="voice-card">
+      <div class="voice-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path>
+        </svg>
+      </div>
+      <p class="eyebrow">ADAPTLYX VOICE INPUT</p>
+      <h1>Tell us what would help</h1>
+      <p id="voice-status" class="voice-status" role="status" aria-live="polite">Starting voice input…</p>
+      <p id="transcript" class="transcript" aria-live="polite"></p>
+      <div class="voice-actions">
+        <button id="stop-button" type="button" disabled>Stop listening</button>
+        <button id="retry-button" type="button" hidden>Try again</button>
+      </div>
+      <p class="voice-note">After recognition, reopen the Adaptlyx popup to continue. Your request will be picked up automatically.</p>
+    </main>
+  </body>
+</html>

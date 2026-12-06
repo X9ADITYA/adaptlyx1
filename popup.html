@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adaptlyx</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="12" fill="#4F46E5"></rect>
+          <path d="M11 27.5 18.2 12h3.6L29 27.5h-4.1l-1.4-3.2h-7.1L15 27.5H11Zm7-6.4h4l-2-4.7-2 4.7Z" fill="#fff"></path>
+        </svg>
+        <div>
+          <h1>Adaptlyx</h1>
+          <p class="subtitle">The web, made easy for you</p>
+        </div>
+      </header>
+
+      <label for="request">How would you like this website to change?</label>
+      <div class="request-row">
+        <textarea id="request" rows="3" placeholder="For example: make the text bigger, use Marathi, or simplify the page."></textarea>
+      </div>
+      <div class="voice-controls">
+        <label for="voice-language">Voice language</label>
+        <select id="voice-language" aria-label="Voice input language">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi (India)</option>
+          <option value="mr-IN">Marathi (India)</option>
+        </select>
+        <button id="mic-button" class="mic-button" type="button" aria-label="Start voice input" title="Start voice input">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="7" y="2.5" width="6" height="10" rx="3"></rect>
+            <path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5m-3 0h6"></path>
+          </svg>
+          <span id="mic-label">Speak</span>
+        </button>
+      </div>
+      <p id="voice-status" class="voice-status" role="status" aria-live="polite"></p>
+      <div class="example-chips" aria-label="Example requests">
+        <button class="example-chip" type="button" data-example="I can't read small text">I can't read small text</button>
+        <button class="example-chip" type="button" data-example="Marathi, please">Marathi, please</button>
+        <button class="example-chip" type="button" data-example="Too cluttered, I get confused">Too cluttered, I get confused</button>
+      </div>
+      <button id="adapt-button" class="primary-button" type="button" aria-busy="false">
+        <span class="button-spinner" aria-hidden="true"></span>
+        <span class="button-label">Adapt this website</span>
+      </button>
+
+      <section class="profiles" aria-labelledby="profiles-title">
+        <h2 id="profiles-title">Quick profiles</h2>
+        <div class="profile-buttons">
+          <button class="profile-button" type="button" data-profile="elderly">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="5" r="2.5"></circle><path d="M4.5 16v-2a4.5 4.5 0 0 1 9 0v2M15 8v8m0 0h2"></path></svg>
+            <span>Elderly</span>
+          </button>
+          <button class="profile-button" type="button" data-profile="lowVision">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 10s2.8-4.5 8-4.5 8 4.5 8 4.5-2.8 4.5-8 4.5S2 10 2 10Z"></path><circle cx="10" cy="10" r="2"></circle></svg>
+            <span>Low vision</span>
+          </button>
+          <button class="profile-button" type="button" data-profile="dyslexia">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 4.5c2.6-1.3 5.1-1 7.5.5v11c-2.4-1.5-4.9-1.8-7.5-.5v-11Zm15 0c-2.6-1.3-5.1-1-7.5.5v11c2.4-1.5 4.9-1.8 7.5-.5v-11Z"></path></svg>
+            <span>Dyslexia</span>
+          </button>
+          <button class="profile-button" type="button" data-profile="marathiSimple">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.5h14v9H9l-4 3v-3H3v-9Z"></path><path d="M6 8h8M6 10.5h5"></path></svg>
+            <span>Marathi + simple</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="quick-settings" aria-label="Quick settings">
+        <button class="chip" type="button" data-setting="fontScale" aria-pressed="false">Large text</button>
+        <button class="chip" type="button" data-setting="highContrast" aria-pressed="false">High contrast</button>
+        <button class="chip" type="button" data-setting="focusMode" aria-pressed="false">Focus mode</button>
+        <button class="chip" type="button" data-setting="simplifyText" aria-pressed="false">Simple language</button>
+      </section>
+
+      <section id="changes-section" class="changes" aria-labelledby="changes-title" hidden>
+        <h2 id="changes-title">What changed</h2>
+        <div id="changes-list" class="change-chips"></div>
+      </section>
+      <p id="adapt-summary" class="adapt-summary" role="status" aria-live="polite" hidden></p>
+
+      <label for="language">Language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Marathi</option>
+      </select>
+
+      <div class="secondary-actions">
+        <button id="original-button" class="secondary-button" type="button">Show original</button>
+        <button id="reset-button" class="secondary-button" type="button">Reset</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <footer class="privacy-note"><span aria-hidden="true">🔒</span> Your request and visible page text go to Gemini. Website form values/passwords are excluded; avoid personal details.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
